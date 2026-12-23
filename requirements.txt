@@ -1,0 +1,11 @@
+streamlit==1.50.0
+pandas==2.2.3
+numpy>=1.26,<2.3
+xgboost==3.0.4; platform_system == "Windows"
+xgboost-cpu==3.0.4; platform_system == "Linux"
+xgboost==3.0.4; platform_system == "Darwin"
+scikit-learn>=1.4,<1.8
+SQLAlchemy==2.0.43
+PyMySQL[rsa]==1.1.2
+requests>=2.32,<3
+altair>=5.4,<6
