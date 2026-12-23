@@ -1,0 +1,10 @@
+database.url
+.env
+.streamlit/secrets.toml
+state/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.venv/
+venv/

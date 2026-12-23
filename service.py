@@ -1,4 +1,4 @@
-from sqlalchemy.dialects.mysql import MEDIUMBLOB
+from sqlalchemy import LargeBinary
 from pathlib import Path
 from datetime import datetime
 import hashlib
@@ -23,7 +23,7 @@ def table(name,*cols):
 buildings=table("buildings",C("name",S(80),primary_key=True),C("window_size",I,nullable=False),C("sigma",F,nullable=False))
 users=table("accounts",C("name",S(64),primary_key=True),C("secret",S(160),nullable=False),C("role",S(16)),C("building",S(80)),C("enabled",sa.Boolean))
 obs=table("observations",C("building",S(80),primary_key=True),C("timestamp",DT,primary_key=True),C("kwh",F,nullable=False),C("temp_c",F),C("occupancy",F))
-runs=table("model_runs",C("id",I,primary_key=True),C("building",S(80),index=True),C("created",DT),C("cutoff",DT),C("training_rows",I),C("test_rows",I),C("mae",F),C("baseline",F),C("weights",sa.LargeBinary().with_variant(MEDIUMBLOB(),"mysql")))
+runs=table("model_runs",C("id",I,primary_key=True),C("building",S(80),index=True),C("created",DT),C("cutoff",DT),C("training_rows",I),C("test_rows",I),C("mae",F),C("baseline",F),C("weights",sa.LargeBinary))
 pred=table("forecasts",C("id",I,primary_key=True),C("building",S(80),index=True),C("timestamp",DT),C("run_id",I),C("kind",S(16)),C("issued",DT),C("estimate",F),C("low",F),C("high",F),C("actual",F),C("signal",S(20)),C("status",S(16)),C("note",S(500)),C("reviewer",S(64)),sa.UniqueConstraint("run_id","kind","timestamp"))
 def engine():
     (ROOT/"state").mkdir(exist_ok=True)
